@@ -1,0 +1,14 @@
+{
+  "name": "Rozana Kart",
+  "short_name": "Rozana Kart",
+  "description": "Everyday fashion for men, women and kids — delivered across Pakistan with Cash on Delivery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F1EC",
+  "theme_color": "#16307A",
+  "icons": [
+    { "src": "/brand/rozana-mark-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/rozana-mark-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/rozana-mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

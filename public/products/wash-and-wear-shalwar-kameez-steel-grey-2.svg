@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Wash &amp; Wear Shalwar Kameez — Steel Grey in Beige — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#DDE5F3"/>
+      <stop offset="1" stop-color="#EEF1F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#f8f5f0" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M148 74 L110 94 L66 128 L96 180 L130 160 L130 300 L270 300 L270 160 L304 180 L334 128 L290 94 L252 74 Z"
+          fill="#D8C7A9" stroke="#867b69" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M130 160 L130 300 L200 300 L200 124 Z" fill="#c2b398" opacity="0.26"/>
+    <path d="M148 74 Q200 122 252 74" fill="#a49780" stroke="#867b69" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 108 L200 236" fill="none" stroke="#867b69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="142" r="5.5" fill="#16307A"/>
+    <circle cx="200" cy="176" r="5.5" fill="#16307A"/>
+    <path d="M134 300 L266 300 L262 478 L212 478 L200 366 L188 478 L138 478 Z"
+          fill="#e3d7c1" stroke="#867b69" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M134 300 L138 478 L188 478 L200 366 Z" fill="#D8C7A9" opacity="0.22"/>
+    <path d="M134 300 L266 300" fill="none" stroke="#867b69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 464 L188 464 M212 464 L262 464" fill="none" stroke="#867b69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

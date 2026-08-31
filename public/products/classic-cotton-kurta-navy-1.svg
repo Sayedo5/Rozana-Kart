@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Classic Cotton Kurta — Navy in Navy — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#E7ECF6"/>
+      <stop offset="1" stop-color="#DDE5F3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#d7dbe3" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M150 96 L112 118 L64 156 L96 214 L132 192 L132 442 L268 442 L268 192 L304 214 L336 156 L288 118 L250 96 Z"
+          fill="#1F3564" stroke="#101b32" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M132 192 L132 442 L200 442 L200 150 Z" fill="#18294e" opacity="0.28"/>
+    <path d="M150 96 Q200 148 250 96" fill="#13203c" stroke="#101b32" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M168 92 Q200 128 232 92" fill="none" stroke="#101b32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 128 L200 350" fill="none" stroke="#101b32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="164" r="6" fill="#16307A"/>
+    <circle cx="200" cy="200" r="6" fill="#16307A"/>
+    <circle cx="200" cy="236" r="6" fill="#16307A"/>
+    <path d="M132 376 L132 442" fill="none" stroke="#101b32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M268 376 L268 442" fill="none" stroke="#101b32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

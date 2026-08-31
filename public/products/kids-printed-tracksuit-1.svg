@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Kids Printed Tracksuit in Charcoal — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#E9F2E3"/>
+      <stop offset="1" stop-color="#F6EFD9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#dcddde" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M152 96 L112 116 L74 154 L106 202 L136 182 L136 268 L264 268 L264 182 L294 202 L326 154 L288 116 L248 96 Z"
+          fill="#3C4148" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M152 96 q48 -30 96 0 q-48 40 -96 0 Z" fill="#24272b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 132 L200 244" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136 240 L264 240" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M142 276 L258 276 L256 472 L212 472 L200 352 L188 472 L144 472 Z"
+          fill="#73767b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M142 276 L144 472 L188 472 L200 352 Z" fill="#3C4148" opacity="0.2"/>
+    <g stroke="#3AB0A2" stroke-width="6" stroke-linecap="round">
+      <path d="M160 286 L150 462 M240 286 L250 462"/>
+    </g>
+    <path d="M145 458 L188 458 M212 458 L255 458" fill="none" stroke="#1e2124" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Pashmina Stole — Charcoal in Charcoal — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F5EDDD"/>
+      <stop offset="1" stop-color="#EFE4CD"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#dcddde" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M112 92 q42 22 42 78 v170 q0 42 -34 62 q-38 -22 -38 -68 V166 q0 -50 30 -74 Z"
+          fill="#3C4148" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M288 92 q-42 22 -42 78 v170 q0 42 34 62 q38 -22 38 -68 V166 q0 -50 -30 -74 Z"
+          fill="#24272b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M154 140 q46 26 92 0 v56 q-46 26 -92 0 Z"
+          fill="#73767b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 216 h-2 M154 244 q46 26 92 0" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="5" stroke-linecap="round">
+      <path d="M92 388 v36 M120 398 v36 M280 398 v36 M308 388 v36"/>
+    </g>
+  </g>
+  </g>
+</svg>

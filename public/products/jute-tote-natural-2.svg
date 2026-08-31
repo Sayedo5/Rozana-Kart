@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Jute Tote — Natural in Indigo — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#DEE6D6"/>
+      <stop offset="1" stop-color="#F1F3EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#dbdfe9" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M144 178 q0 -62 56 -62 q56 0 56 62" fill="none" stroke="#1c2843" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 180 L312 180 L286 384 q-86 16 -172 0 Z"
+          fill="#374F86" stroke="#1c2843" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M88 180 L114 384 q43 8 86 8 L200 180 Z" fill="#2b3e69" opacity="0.18"/>
+    <g stroke="#1c2843" stroke-width="3.5" opacity="0.6">
+      <path d="M120 200 L120 380 M160 194 L160 386 M240 194 L240 386 M280 200 L280 380"/>
+      <path d="M92 234 L308 234 M96 288 L304 288 M100 342 L300 342"/>
+    </g>
+    <rect x="160" y="252" width="80" height="52" rx="8" fill="#212f50" stroke="#1c2843" stroke-width="5"/>
+  </g>
+  </g>
+</svg>

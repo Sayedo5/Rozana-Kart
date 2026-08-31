@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500" role="img" aria-label="Kids collection illustration">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9F2E3"/>
+      <stop offset="1" stop-color="#E2F0EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#cbg)"/>
+  <circle cx="400" cy="250" r="205" fill="#FFFFFF" opacity="0.42"/>
+  <circle cx="800" cy="240" r="222" fill="#FFFFFF" opacity="0.34"/>
+  <circle cx="1200" cy="250" r="205" fill="#FFFFFF" opacity="0.42"/>
+  <g transform="translate(228 37.599999999999994) scale(0.86)">
+  <g>
+    <path d="M158 84 L120 104 L88 142 L120 186 L148 166 L148 214 L252 214 L252 166 L280 186 L312 142 L280 104 L242 84 Z"
+          fill="#EBD670" stroke="#928545" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M158 84 Q200 128 242 84" fill="#b3a355" stroke="#928545" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 214 L64 400 q136 44 272 0 L252 214 Z"
+          fill="#f1e198" stroke="#928545" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 214 L64 400 q68 22 136 11 L200 214 Z" fill="#EBD670" opacity="0.2"/>
+    <path d="M148 214 L252 214" fill="none" stroke="#928545" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M96 322 q104 34 208 0"/>
+    </g>
+    <circle cx="200" cy="196" r="8" fill="#3AB0A2"/>
+  </g></g>
+  <g transform="translate(617.68 25.21599999999998) scale(0.9116000000000001)">
+  <g>
+    <path d="M150 96 L112 118 L64 156 L96 214 L132 192 L132 352 L268 352 L268 192 L304 214 L336 156 L288 118 L250 96 Z"
+          fill="#8FB8DC" stroke="#485c6e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M132 192 L132 352 L200 352 L200 150 Z" fill="#7090ac" opacity="0.28"/>
+    <path d="M150 96 Q200 148 250 96" fill="#566e84" stroke="#485c6e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M168 92 Q200 128 232 92" fill="none" stroke="#485c6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 128 L200 260" fill="none" stroke="#485c6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="164" r="6" fill="#16307A"/>
+    <circle cx="200" cy="200" r="6" fill="#16307A"/>
+    <circle cx="200" cy="236" r="6" fill="#16307A"/>
+    <path d="M132 286 L132 352" fill="none" stroke="#485c6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M268 286 L268 352" fill="none" stroke="#485c6e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+  <g transform="translate(1028 37.599999999999994) scale(0.86)">
+  <g>
+    <path d="M152 96 L112 116 L74 154 L106 202 L136 182 L136 268 L264 268 L264 182 L294 202 L326 154 L288 116 L248 96 Z"
+          fill="#3C4148" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M152 96 q48 -30 96 0 q-48 40 -96 0 Z" fill="#24272b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 132 L200 244" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M136 240 L264 240" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M142 276 L258 276 L256 472 L212 472 L200 352 L188 472 L144 472 Z"
+          fill="#73767b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M142 276 L144 472 L188 472 L200 352 Z" fill="#3C4148" opacity="0.2"/>
+    <g stroke="#3AB0A2" stroke-width="6" stroke-linecap="round">
+      <path d="M160 286 L150 462 M240 286 L250 462"/>
+    </g>
+    <path d="M145 458 L188 458 M212 458 L255 458" fill="none" stroke="#1e2124" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+</svg>

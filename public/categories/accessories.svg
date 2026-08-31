@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500" role="img" aria-label="Accessories collection illustration">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5EDDD"/>
+      <stop offset="1" stop-color="#F9F3E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#cbg)"/>
+  <circle cx="400" cy="250" r="205" fill="#FFFFFF" opacity="0.42"/>
+  <circle cx="800" cy="240" r="222" fill="#FFFFFF" opacity="0.34"/>
+  <circle cx="1200" cy="250" r="205" fill="#FFFFFF" opacity="0.42"/>
+  <g transform="translate(228 37.599999999999994) scale(0.86)"><g>
+    <g>
+      <path d="M110 128 a26 26 0 1 1 0.1 0" fill="none" stroke="#655226" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="110" cy="186" r="12" fill="#C9A44C" stroke="#655226" stroke-width="4"/>
+      <path d="M54 268 q56 -72 112 0 Z" fill="#C9A44C" stroke="#655226" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M54 268 q56 -20 112 0" fill="none" stroke="#655226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#d8bd7e" stroke="#655226" stroke-width="3">
+        <circle cx="66" cy="290" r="10"/>
+        <circle cx="88" cy="300" r="10"/>
+        <circle cx="110" cy="304" r="10"/>
+        <circle cx="132" cy="300" r="10"/>
+        <circle cx="154" cy="290" r="10"/>
+      </g>
+      <circle cx="110" cy="228" r="7" fill="#3AB0A2"/>
+    </g>
+    <g>
+      <path d="M290 128 a26 26 0 1 1 0.1 0" fill="none" stroke="#655226" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="290" cy="186" r="12" fill="#C9A44C" stroke="#655226" stroke-width="4"/>
+      <path d="M234 268 q56 -72 112 0 Z" fill="#C9A44C" stroke="#655226" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M234 268 q56 -20 112 0" fill="none" stroke="#655226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#d8bd7e" stroke="#655226" stroke-width="3">
+        <circle cx="246" cy="290" r="10"/>
+        <circle cx="268" cy="300" r="10"/>
+        <circle cx="290" cy="304" r="10"/>
+        <circle cx="312" cy="300" r="10"/>
+        <circle cx="334" cy="290" r="10"/>
+      </g>
+      <circle cx="290" cy="228" r="7" fill="#3AB0A2"/>
+    </g></g></g>
+  <g transform="translate(617.68 25.21599999999998) scale(0.9116000000000001)">
+  <g>
+    <path d="M112 92 q42 22 42 78 v170 q0 42 -34 62 q-38 -22 -38 -68 V166 q0 -50 30 -74 Z"
+          fill="#3C4148" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M288 92 q-42 22 -42 78 v170 q0 42 34 62 q38 -22 38 -68 V166 q0 -50 -30 -74 Z"
+          fill="#24272b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M154 140 q46 26 92 0 v56 q-46 26 -92 0 Z"
+          fill="#73767b" stroke="#1e2124" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 216 h-2 M154 244 q46 26 92 0" fill="none" stroke="#1e2124" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="5" stroke-linecap="round">
+      <path d="M92 388 v36 M120 398 v36 M280 398 v36 M308 388 v36"/>
+    </g>
+  </g></g>
+  <g transform="translate(1028 37.599999999999994) scale(0.86)">
+  <g>
+    <path d="M74 320 q0 -156 126 -156 q126 0 126 156 Z"
+          fill="#F3EBDD" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 320 q0 -156 126 -156 L200 320 Z" fill="#dbd4c7" opacity="0.2"/>
+    <path d="M148 320 q0 -84 52 -84 q52 0 52 84 Z"
+          fill="#b9b3a8" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="66" y="314" width="268" height="40" rx="14" fill="#b9b3a8" stroke="#979289" stroke-width="5"/>
+    <g fill="#3AB0A2">
+      <circle cx="112" cy="272" r="9"/><circle cx="132" cy="228" r="9"/>
+      <circle cx="170" cy="198" r="9"/><circle cx="230" cy="198" r="9"/>
+      <circle cx="268" cy="228" r="9"/><circle cx="288" cy="272" r="9"/>
+    </g>
+    <g fill="#f6f1e7">
+      <circle cx="122" cy="334" r="8"/><circle cx="200" cy="334" r="8"/><circle cx="278" cy="334" r="8"/>
+    </g>
+  </g></g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Handmade Peshawari Chappal — Tan in Tan — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F3E9DB"/>
+      <stop offset="1" stop-color="#EADCC7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#f4eadf" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M56 300 q28 -46 104 -52 q92 -8 168 8 q34 6 30 32 q-4 30 -42 34 q-118 12 -212 8 q-44 -2 -48 -30 Z"
+          fill="#d2ab80" stroke="#604527" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M56 306 q120 22 302 6 q6 26 -22 32 q-136 16 -246 4 q-36 -4 -34 -42 Z"
+          fill="#73532f" stroke="#604527" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M104 258 q76 -60 148 -26 q22 10 20 32 q-2 20 -30 20 q-72 2 -128 -6 q-22 -4 -10 -20 Z"
+          fill="#C08A4E" stroke="#604527" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M138 232 q72 -34 128 4 q14 8 8 24 q-6 14 -28 12 q-64 -6 -110 -18 q-14 -4 2 -22 Z"
+          fill="#966c3d" stroke="#604527" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M112 246 L268 268 M126 224 L272 250" fill="none" stroke="#604527" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="292" cy="272" r="10" fill="#16307A"/>
+  </g>
+  </g>
+</svg>

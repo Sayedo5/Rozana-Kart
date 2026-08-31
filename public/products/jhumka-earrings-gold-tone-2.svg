@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Jhumka Earrings — Gold Tone in Antique Gold — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#EFE4CD"/>
+      <stop offset="1" stop-color="#F9F3E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#f0eade" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    <g>
+    <g>
+      <path d="M110 128 a26 26 0 1 1 0.1 0" fill="none" stroke="#554523" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="110" cy="186" r="12" fill="#A98A46" stroke="#554523" stroke-width="4"/>
+      <path d="M54 268 q56 -72 112 0 Z" fill="#A98A46" stroke="#554523" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M54 268 q56 -20 112 0" fill="none" stroke="#554523" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#c1ab7a" stroke="#554523" stroke-width="3">
+        <circle cx="66" cy="290" r="10"/>
+        <circle cx="88" cy="300" r="10"/>
+        <circle cx="110" cy="304" r="10"/>
+        <circle cx="132" cy="300" r="10"/>
+        <circle cx="154" cy="290" r="10"/>
+      </g>
+      <circle cx="110" cy="228" r="7" fill="#3AB0A2"/>
+    </g>
+    <g>
+      <path d="M290 128 a26 26 0 1 1 0.1 0" fill="none" stroke="#554523" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="290" cy="186" r="12" fill="#A98A46" stroke="#554523" stroke-width="4"/>
+      <path d="M234 268 q56 -72 112 0 Z" fill="#A98A46" stroke="#554523" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M234 268 q56 -20 112 0" fill="none" stroke="#554523" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#c1ab7a" stroke="#554523" stroke-width="3">
+        <circle cx="246" cy="290" r="10"/>
+        <circle cx="268" cy="300" r="10"/>
+        <circle cx="290" cy="304" r="10"/>
+        <circle cx="312" cy="300" r="10"/>
+        <circle cx="334" cy="290" r="10"/>
+      </g>
+      <circle cx="290" cy="228" r="7" fill="#3AB0A2"/>
+    </g></g>
+  </g>
+</svg>

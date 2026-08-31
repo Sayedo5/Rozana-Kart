@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Leather Handbag — Tan in Burgundy — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F1F3EC"/>
+      <stop offset="1" stop-color="#E8EDE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#e4d7da" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M148 190 q0 -74 52 -74 q52 0 52 74" fill="none" stroke="#36121a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 186 L308 186 L288 384 q-88 18 -176 0 Z"
+          fill="#6B2333" stroke="#36121a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M92 186 L112 384 q44 9 88 9 L200 186 Z" fill="#531b28" opacity="0.22"/>
+    <rect x="92" y="176" width="216" height="26" rx="9" fill="#40151f" stroke="#36121a" stroke-width="5"/>
+    <rect x="176" y="238" width="48" height="34" rx="8" fill="#16307A"/>
+    <path d="M200 238 L200 272" stroke="#3AB0A2" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>

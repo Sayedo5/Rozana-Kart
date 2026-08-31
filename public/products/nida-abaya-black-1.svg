@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Nida Abaya — Classic Black in Black — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F7E7EC"/>
+      <stop offset="1" stop-color="#F2DEE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#d9d9da" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M156 78 L112 100 L74 148 L108 196 L138 172 L110 412 L290 412 L262 172 L292 196 L326 148 L288 100 L244 78 Z"
+          fill="#2A2C30" stroke="#151618" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M156 78 L200 132 L244 78 L200 96 Z" fill="#191a1d" stroke="#151618" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 132 L200 412" fill="none" stroke="#151618" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 150 L172 412 M224 150 L228 412" fill="none" stroke="#151618" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9">
+      <path d="M148 196 L136 396"/>
+      <path d="M252 196 L264 396"/>
+    </g>
+    <path d="M110 412 q90 26 180 0" fill="none" stroke="#151618" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

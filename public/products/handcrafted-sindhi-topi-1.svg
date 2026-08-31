@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Handcrafted Sindhi Topi in Ivory — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F5EDDD"/>
+      <stop offset="1" stop-color="#EFE4CD"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#fdfbf9" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M74 320 q0 -156 126 -156 q126 0 126 156 Z"
+          fill="#F3EBDD" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 320 q0 -156 126 -156 L200 320 Z" fill="#dbd4c7" opacity="0.2"/>
+    <path d="M148 320 q0 -84 52 -84 q52 0 52 84 Z"
+          fill="#b9b3a8" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="66" y="314" width="268" height="40" rx="14" fill="#b9b3a8" stroke="#979289" stroke-width="5"/>
+    <g fill="#3AB0A2">
+      <circle cx="112" cy="272" r="9"/><circle cx="132" cy="228" r="9"/>
+      <circle cx="170" cy="198" r="9"/><circle cx="230" cy="198" r="9"/>
+      <circle cx="268" cy="228" r="9"/><circle cx="288" cy="272" r="9"/>
+    </g>
+    <g fill="#f6f1e7">
+      <circle cx="122" cy="334" r="8"/><circle cx="200" cy="334" r="8"/><circle cx="278" cy="334" r="8"/>
+    </g>
+  </g>
+  </g>
+</svg>

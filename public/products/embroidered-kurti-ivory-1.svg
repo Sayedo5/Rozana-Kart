@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Embroidered Kurti — Ivory in Ivory — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F7E7EC"/>
+      <stop offset="1" stop-color="#F2DEE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#fdfbf9" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M154 92 L114 112 L70 150 L100 202 L134 180 L120 356 L280 356 L266 180 L300 202 L330 150 L286 112 L246 92 Z"
+          fill="#F3EBDD" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M134 180 L120 356 L200 356 L200 142 Z" fill="#dbd4c7" opacity="0.24"/>
+    <path d="M154 92 Q200 168 246 92" fill="#b9b3a8" stroke="#979289" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M170 96 Q200 152 230 96" fill="none" stroke="#979289" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M164 118 Q200 186 236 118"/>
+      <path d="M152 138 Q200 216 248 138"/>
+    </g>
+    <g fill="#3AB0A2">
+      <circle cx="200" cy="212" r="6"/><circle cx="176" cy="196" r="5"/><circle cx="224" cy="196" r="5"/>
+    </g>
+    <path d="M120 320 L280 320" fill="none" stroke="#979289" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

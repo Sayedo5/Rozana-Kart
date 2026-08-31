@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Boys Kurta Shalwar — White in Sky — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F6EFD9"/>
+      <stop offset="1" stop-color="#E2F0EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#ebf2f9" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M148 74 L110 94 L66 128 L96 180 L130 160 L130 300 L270 300 L270 160 L304 180 L334 128 L290 94 L252 74 Z"
+          fill="#8FB8DC" stroke="#485c6e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M130 160 L130 300 L200 300 L200 124 Z" fill="#7090ac" opacity="0.26"/>
+    <path d="M148 74 Q200 122 252 74" fill="#566e84" stroke="#485c6e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M200 108 L200 236" fill="none" stroke="#485c6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="142" r="5.5" fill="#16307A"/>
+    <circle cx="200" cy="176" r="5.5" fill="#16307A"/>
+    <path d="M134 300 L266 300 L262 478 L212 478 L200 366 L188 478 L138 478 Z"
+          fill="#aecce6" stroke="#485c6e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M134 300 L138 478 L188 478 L200 366 Z" fill="#8FB8DC" opacity="0.22"/>
+    <path d="M134 300 L266 300" fill="none" stroke="#485c6e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 464 L188 464 M212 464 L262 464" fill="none" stroke="#485c6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

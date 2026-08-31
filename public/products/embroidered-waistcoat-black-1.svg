@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Embroidered Waistcoat — Black in Black — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#E7ECF6"/>
+      <stop offset="1" stop-color="#DDE5F3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#d9d9da" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M152 88 L108 116 L118 300 L134 396 L266 396 L282 300 L292 116 L248 88 L200 176 Z"
+          fill="#2A2C30" stroke="#151618" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M152 88 L200 176 L200 396 L134 396 L118 300 L108 116 Z" fill="#212225" opacity="0.24"/>
+    <path d="M152 88 L200 176 L248 88" fill="none" stroke="#151618" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 176 L200 396" fill="none" stroke="#151618" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="200" cy="222" r="6" fill="#16307A"/>
+    <circle cx="200" cy="264" r="6" fill="#16307A"/>
+    <circle cx="200" cy="306" r="6" fill="#16307A"/>
+    <path d="M136 210 q18 22 0 44 M264 210 q-18 22 0 44" fill="none" stroke="#151618" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M150 340 l34 0 M250 340 l-34 0" fill="none" stroke="#151618" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Zari Khussa — Maroon in Gold — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#EADCC7"/>
+      <stop offset="1" stop-color="#F7F0E6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#f5efdf" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M62 296 q-16 -70 66 -96 q66 -20 118 -6 q66 18 90 68 q16 34 -14 48 q-52 24 -160 22 q-88 -2 -100 -36 Z"
+          fill="#C9A44C" stroke="#655226" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M62 296 q-8 34 62 40 q112 10 178 -14 q28 -10 34 -30 q-52 26 -158 26 q-96 0 -116 -22 Z"
+          fill="#79622e" stroke="#655226" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M64 292 q-30 -58 4 -84 q16 -12 26 6 q14 26 4 62 Z"
+          fill="#9d803b" stroke="#655226" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M150 224 q52 -22 104 6" fill="none" stroke="#655226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#3AB0A2">
+      <circle cx="152" cy="262" r="7"/><circle cx="192" cy="252" r="7"/>
+      <circle cx="232" cy="256" r="7"/><circle cx="270" cy="270" r="7"/>
+      <circle cx="172" cy="290" r="5"/><circle cx="212" cy="284" r="5"/><circle cx="252" cy="290" r="5"/>
+    </g>
+  </g>
+  </g>
+</svg>

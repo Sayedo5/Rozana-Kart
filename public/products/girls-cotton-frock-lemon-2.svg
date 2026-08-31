@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Girls Cotton Frock — Lemon in Pink — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F6EFD9"/>
+      <stop offset="1" stop-color="#E2F0EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#faeff3" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M158 84 L120 104 L88 142 L120 186 L148 166 L148 214 L252 214 L252 166 L280 186 L312 142 L280 104 L242 84 Z"
+          fill="#E5A8BC" stroke="#73545e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M158 84 Q200 128 242 84" fill="#896571" stroke="#73545e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 214 L64 400 q136 44 272 0 L252 214 Z"
+          fill="#ecc0cf" stroke="#73545e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 214 L64 400 q68 22 136 11 L200 214 Z" fill="#E5A8BC" opacity="0.2"/>
+    <path d="M148 214 L252 214" fill="none" stroke="#73545e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#3AB0A2" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M96 322 q104 34 208 0"/>
+    </g>
+    <circle cx="200" cy="196" r="8" fill="#3AB0A2"/>
+  </g>
+  </g>
+</svg>

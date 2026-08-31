@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Leather Bifold Wallet — Brown in Black — illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#EFE4CD"/>
+      <stop offset="1" stop-color="#F9F3E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="500" r="372" fill="#d9d9da" opacity="0.5"/>
+  <g transform="translate(56 87) scale(1.72)">
+    
+  <g>
+    <path d="M74 196 L200 168 L326 196 L326 344 L200 372 L74 344 Z"
+          fill="#2A2C30" stroke="#151618" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M74 196 L200 168 L200 372 L74 344 Z" fill="#212225" opacity="0.24"/>
+    <path d="M200 168 L200 372" fill="none" stroke="#151618" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="102" y="230" width="76" height="48" rx="7" fill="#66676a" stroke="#151618" stroke-width="4"/>
+    <rect x="222" y="230" width="76" height="48" rx="7" fill="#66676a" stroke="#151618" stroke-width="4"/>
+    <path d="M102 300 L178 300 M222 300 L298 300" fill="none" stroke="#151618" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="176" y="252" width="48" height="34" rx="7" fill="#16307A"/>
+    <path d="M200 252 L200 286" stroke="#3AB0A2" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
