@@ -9,7 +9,7 @@ import { getCategories } from '@/lib/services/categories'
 import { getProducts, type ProductQuery } from '@/lib/services/products'
 
 interface SearchPageProps {
-  searchParams: { q?: string; sort?: string; discounted?: string }
+  searchParams: Promise<{ q?: string; sort?: string; discounted?: string }>
 }
 
 const SORTS: NonNullable<ProductQuery['sort']>[] = ['newest', 'price-asc', 'price-desc', 'rating']
@@ -27,9 +27,10 @@ export const metadata: Metadata = {
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
-  const query = (searchParams.q ?? '').trim()
-  const sort = SORTS.find((s) => s === searchParams.sort) ?? 'newest'
-  const discounted = searchParams.discounted === '1'
+  const filters = await searchParams
+  const query = (filters.q ?? '').trim()
+  const sort = SORTS.find((s) => s === filters.sort) ?? 'newest'
+  const discounted = filters.discounted === '1'
 
   const [products, categories] = await Promise.all([
     getProducts({ search: query || undefined, sort, discounted: discounted || undefined }),
@@ -91,7 +92,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             No products matched that search
           </h2>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
-            Try a shorter phrase — “kurta”, “lawn”, “khussa” — or browse a category below.
+            Try a shorter phrase — “shirt”, “dress”, “sneakers” — or browse a category below.
           </p>
           <ul className="mt-5 flex flex-wrap justify-center gap-2">
             {categories.map((category) => (

@@ -1,166 +1,66 @@
 # Rozana Kart
 
-Pakistan-based e-commerce storefront for men's, women's and kids' fashion, shoes, bags and
-accessories. **Phase 1: the customer-facing storefront, running on mock data.** No admin panel, no
-database, no payment gateway — those are Phase 2 and deliberately out of scope here.
+A Pakistan-focused full-stack fashion store built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Framer Motion. Prices, order snapshots and payment records use whole PKR. The original navy/teal Rozana identity is retained.
 
-Tagline: **Ab Rozana Shopping**.
+## Run locally (PowerShell, Node 24.13+)
 
----
-
-## Running it
-
-```bash
-npm install
-npm run dev          # http://localhost:3000
+```powershell
+Set-Location D:\Project\Rozana-Kart
+npm.cmd install
+npm.cmd run db:setup
+$env:APP_ORIGIN='http://127.0.0.1:5341'
+npm.cmd run dev -- --hostname 127.0.0.1 --port 5341
 ```
 
-Then copy the environment sample and put your real WhatsApp number in it:
+Setup inserts missing sample products without overwriting stock or existing edits. It creates a development owner only when no admin exists. Open `.app-data/local-owner.json` privately for the generated local sign-in details; this ignored file must never be committed, shared in screenshots or deployed. Sign in through `/account/login`, then open `/admin`. Registration always creates a customer, never an administrator.
 
-```bash
-cp .env.example .env.local
+For a production build on a persistent local Node host:
+
+```powershell
+npm.cmd run build
+$env:APP_ORIGIN='http://127.0.0.1:5341'
+npm.cmd run start -- --hostname 127.0.0.1 --port 5341
 ```
 
-| Variable | What it's for |
-| --- | --- |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits only with country code (e.g. `923001234567`). Used to build `wa.me` links. |
-| `NEXT_PUBLIC_WHATSAPP_DISPLAY` | How the number is shown to customers in the header and footer. |
+The browser URL and APP_ORIGIN must match exactly. All real environment files are preserved. `.env.example` documents optional merchant configuration; do not copy it over an existing file blindly.
 
-Without these the app falls back to a placeholder number, so it runs out of the box.
+## Customer application
 
-### Other scripts
+- Six catalog departments; database-backed search, sort and product variants.
+- Real photographic references with local optimized WebP assets, responsive cards and full-image product galleries.
+- Customer registration, salted scrypt passwords, opaque HTTP-only sessions and logout.
+- Saved wishlist and delivery addresses scoped to each customer.
+- Validated local cart, database-authoritative checkout quotes and coupon eligibility.
+- Transactional order creation, inventory reservation, immutable PKR snapshots and idempotent retries.
+- Order history, status, printable invoices, cancellation, returns and verified delivered-purchase reviews.
+- COD and owner-configured bank transfer. Payments and refunds are recorded manually; no card processing is claimed.
 
-| Command | Does |
-| --- | --- |
-| `npm run build` / `npm start` | Production build and server |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run format` | Prettier over app, components, lib and scripts |
-| `npm run assets` | Regenerates all brand and product artwork (below) |
-| `npm run check:responsive` | Fails if any page scrolls horizontally at any breakpoint (needs the app running) |
+## Store admin
 
----
+Overview, product create/edit/draft/publish, product photos, per-size/colour stock adjustments, low-stock inventory, order fulfilment, dispatch references, manual payment records, coupons, customer records, return decisions, restocking, manual refunds, public support settings, audit logs, CSV export and a sensitive operational backup export. Access is enforced on the server.
 
-## Pages
+A real USD/PKR exchange-rate integration is available in admin settings. It uses a validated REST response, a 24-hour persistent cache and an error state. Store prices remain PKR and are not silently converted. Provider attribution: [ExchangeRate-API](https://www.exchangerate-api.com).
 
-| Route | What it does |
-| --- | --- |
-| `/` | Home: hero, category tiles, new arrivals, per-category rails, trending, offers, why-shop, reviews, Instagram strip |
-| `/[category]` | `men`, `women`, `kids`, `shoes`, `bags`, `accessories` — banner, subcategory filter, sorting |
-| `/product/[slug]` | Gallery, size/colour/quantity, Add to Cart, Buy Now, Order on WhatsApp, accordion, related products |
-| `/cart` | Line items, quantity steppers, remove, delivery threshold progress, empty state |
-| `/checkout` | Validated delivery form, order summary, Cash on Delivery |
-| `/order-confirmation/[orderId]` | Order number, items, address, estimated delivery window |
-| `/search?q=` | Full-text search with sorting; also serves `?discounted=1` for the offers view |
-| `/help/[topic]` | `delivery`, `sizes`, `tracking`, `contact` — the footer help links |
+## Data and deployment
 
----
+Local persistence is a real relational SQLite database in `.app-data/commerce.sqlite`. A PostgreSQL adapter is provided for a separate Neon database; it is not connected or live-tested in this workspace. SQLite is refused on Vercel to prevent ephemeral data loss. Do not use the portfolio's database or copy its credentials.
 
-## Architecture
+Read [database/API/security documentation](docs/DATABASE.md) and [merchant handover](docs/HANDOVER.md) before launching. No production deployment was performed.
 
-Data access sits behind a thin service layer. **Nothing above `lib/services/` imports the mock
-arrays**, so swapping in MongoDB later is a change confined to those four files.
+## Verification
 
-```
-lib/
-  types.ts               Product, Category, Review, Supplier, CartItem, Order
-  constants.ts           Delivery fee + free-delivery threshold, cities, WhatsApp, phone regex
-  format.ts              PKR formatting, discount %, delivery windows
-  mock-data/             products.ts, categories.ts, reviews.ts, suppliers.ts
-  services/              products.ts, categories.ts, reviews.ts, orders.ts   <-- swap point
-  cart/cart-context.tsx  Cart state (React Context + useReducer), persisted to localStorage
-components/
-  brand/                 <RozanaMark /> and <RozanaLockup />
-  layout/                Header, Footer, SearchBar, CartButton, Breadcrumbs
-  product/               Card, Grid, Rail, Gallery, Actions, PriceTag, AvailabilityBadge, accordion
-  home/                  Hero, CategoryTiles, WhyShop, CustomerReviews, InstagramStrip
-  cart/, ui/             CartSummary, QuantityStepper, RatingStars, Toast
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run backend:test
+npm.cmd run build
+npm.cmd run db:check
+npm.cmd run db:verify-trace
+npm.cmd run test:browser -- http://127.0.0.1:5341
 ```
 
-### Phase 2 seams already in place
+Browser testing runs against a local server only, creates clearly fictional QA accounts/orders, and exercises actual APIs. It does not contact real customers or a payment gateway. Evidence is kept in ignored `.browser-evidence`.
 
-- `Product.purchasePrice` and `Product.supplierId` exist in the type and are populated, and
-  `lib/mock-data/suppliers.ts` holds real records — so adding margin reporting and supplier
-  management later is additive, not a schema migration. Neither is surfaced in the UI.
-- `lib/services/orders.ts` splits order *creation* from order *storage*. `createOrder()` and the
-  `Order` shape stay; only `saveOrder`/`loadOrder` get replaced by a route handler and a lookup.
-- `next.config.mjs` has an empty `remotePatterns` with a note for the Cloudinary/S3 host.
+## Photography and sample inventory
 
----
-
-## Brand assets
-
-The supplied `Brand icon.png` is only 275×167, so upscaling it would produce a blurry logo.
-`scripts/trace-logo.mjs` **vectorises** it instead: it unmixes each pixel into
-{background, blue, teal} coverage, smooths those fields, pulls sub-pixel iso-contours out of them
-with marching squares, and fits smooth cubic curves. The result is true vector art that stays sharp
-from a 16px favicon to a full-bleed hero.
-
-The brief's palette (`#16307A` / `#3AB0A2`) is used for the traced mark so the logo and the UI
-agree. `<RozanaMark color accentColor />` overrides both if you want the artwork's own slightly
-brighter blue back.
-
-**Which mark goes where** — the source image contains both a lockup and a solo icon:
-
-- `<RozanaLockup />` (monogram + wordmark) — desktop header, mobile drawer, footer
-- `<RozanaMark />` (monogram only) — mobile header, favicon, app icons, 404, hero watermark
-
-Generated by `npm run brand:build`:
-
-```
-app/favicon.ico                  48px PNG-in-ICO
-public/brand/rozana-mark.svg     the vector mark
-public/brand/rozana-mark-white.svg   for dark backgrounds
-public/brand/rozana-mark-{32,64,180,192,512,1024}.png
-components/brand/mark-path.ts    path data (generated — do not hand-edit)
-```
-
-## Product imagery
-
-There is no photography yet, and inventing external image URLs would just produce dead links.
-`scripts/gen-placeholders.mjs` draws a **flat vector illustration of each actual product type** — a
-kurta looks like a kurta, a Peshawari chappal like a Peshawari chappal — in the colourway it is sold
-in, so each gallery image shows a different colour option. Illustrations live in
-`scripts/lib/illustrations.mjs`, keyed by subcategory.
-
-```
-public/products/<slug>-<n>.svg      one per catalogue image (52 files)
-public/categories/<slug>.svg        16:5 banner for the category page
-public/categories/<slug>-tile.svg   square tile for the home grid
-```
-
-Regenerate with `npm run brand:placeholders`. These are illustrations, not product photos —
-replace them when real photography arrives.
-
----
-
-## Responsive
-
-Tested explicitly at all three breakpoints with `scripts/shots.mjs` (drives local Chrome via
-puppeteer-core and captures every page):
-
-```bash
-npm run dev
-node scripts/shots.mjs ./shots            # home, category, product, cart, checkout, search
-node scripts/shots-cart.mjs ./shots       # add to cart -> checkout -> confirmation
-npm run check:responsive                  # asserts no horizontal overflow anywhere
-```
-
-- **Mobile (<640px)** — 2-column grids, hamburger drawer, swipeable product rails, sticky
-  cart/checkout bars, 44px minimum tap targets, monogram-only header
-- **Tablet (640–1024px)** — 3-column grids, rails become grids, condensed nav
-- **Desktop (>1024px)** — 4-column grids, full category nav, hover lift on cards
-
-Motion is decorative only and every animation is disabled under `prefers-reduced-motion`.
-
----
-
-## Notes and limitations
-
-- **Guest checkout only.** No customer accounts, by design.
-- **Cash on Delivery only,** clearly labelled at checkout.
-- **Orders are not persisted.** A placed order is written to `sessionStorage` so the confirmation
-  page can render real details; nothing is saved server-side and no email or SMS is sent. The
-  confirmation page says so in a dev-only note. Opening a confirmation URL in a different browser
-  shows a graceful fallback rather than an error.
-- **The catalogue is fiction.** 24 products with realistic Pakistani product types and PKR pricing,
-  not real inventory.
+All product/collection photos are real Unsplash photographs, not AI-generated merchandise. Sources and license notes are in `public/photo-credits.json`. Inventory, prices and product specifications are sample data for demonstration and must be replaced/reviewed against the merchant's real stock before trading. Visible brand marks in illustrative photos do not imply an affiliation or a supply agreement. License: [Unsplash](https://unsplash.com/license).

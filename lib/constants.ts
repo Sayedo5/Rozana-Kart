@@ -5,13 +5,14 @@
 
 export const STORE = {
   name: 'Rozana Kart',
+  demo: process.env.NEXT_PUBLIC_STORE_MODE !== 'live',
   tagline: { lead: 'Ab Rozana', accent: 'Shopping' },
   description:
     'Everyday fashion for men, women and kids — delivered across Pakistan with Cash on Delivery.',
-  email: 'support@rozanakart.pk',
-  instagramHandle: '@rozanakart',
-  instagramUrl: 'https://instagram.com/rozanakart',
-  facebookUrl: 'https://facebook.com/rozanakart',
+  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '',
+  instagramHandle: '',
+  instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? '',
+  facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? '',
 } as const
 
 /** Delivery pricing. */
@@ -32,9 +33,9 @@ export const CART = {
  * WhatsApp ordering number. Read from the environment so the real number never
  * lands in the repo. Digits only, with country code, e.g. 923001234567.
  */
-export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '923001234567'
+export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ''
 
-export const WHATSAPP_DISPLAY = process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? '+92 300 1234567'
+export const WHATSAPP_DISPLAY = process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY ?? ''
 
 /** Cities we deliver to, used by the checkout dropdown. */
 export const PAKISTAN_CITIES = [

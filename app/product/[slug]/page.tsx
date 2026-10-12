@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { AvailabilityBadge } from '@/components/product/availability-badge'
 import { PriceTag } from '@/components/product/price-tag'
+import { WishlistButton } from '@/components/product/wishlist-button'
 import { ProductActions } from '@/components/product/product-actions'
 import { ProductDetailsAccordion } from '@/components/product/product-details-accordion'
 import { ProductGallery } from '@/components/product/product-gallery'
@@ -13,20 +14,15 @@ import { RatingStars } from '@/components/ui/rating-stars'
 import { DELIVERY } from '@/lib/constants'
 import { formatDeliveryWindow, formatPKR } from '@/lib/format'
 import { getCategoryBySlug } from '@/lib/services/categories'
-import { getAllProductSlugs, getProductBySlug, getRelatedProducts } from '@/lib/services/products'
+import { getProductBySlug, getRelatedProducts } from '@/lib/services/products'
 import { getReviewsForProduct } from '@/lib/services/reviews'
 
 interface ProductPageProps {
-  params: { slug: string }
-}
-
-export async function generateStaticParams() {
-  const slugs = await getAllProductSlugs()
-  return slugs.map((slug) => ({ slug }))
+  params: Promise<{ slug: string }>
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const product = await getProductBySlug(params.slug)
+  const product = await getProductBySlug((await params).slug)
   if (!product) return { title: 'Product not found' }
   return {
     title: product.name,
@@ -35,7 +31,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const product = await getProductBySlug(params.slug)
+  const product = await getProductBySlug((await params).slug)
   if (!product) notFound()
 
   const [category, related, productReviews] = await Promise.all([
@@ -69,7 +65,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.name}
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <RatingStars rating={product.rating} reviewCount={product.reviewCount} size="md" />
+                {product.reviewCount > 0 ? (
+                  <RatingStars
+                    rating={product.rating}
+                    reviewCount={product.reviewCount}
+                    size="md"
+                  />
+                ) : (
+                  <span className="text-sm text-ink-muted">No reviews yet</span>
+                )}
                 <AvailabilityBadge availability={product.availability} />
               </div>
             </div>
@@ -92,6 +96,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <ProductActions product={product} />
+            <WishlistButton productId={product.id} />
 
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
               <dt className="font-semibold text-ink">Material</dt>

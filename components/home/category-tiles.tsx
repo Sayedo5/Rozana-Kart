@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { categoryPhotos } from '@/lib/photography'
 import type { Category } from '@/lib/types'
 
 export function CategoryTiles({ categories }: { categories: Category[] }) {
@@ -24,7 +25,7 @@ export function CategoryTiles({ categories }: { categories: Category[] }) {
               >
                 <span className="relative block aspect-square overflow-hidden bg-surface">
                   <Image
-                    src={`/categories/${category.slug}-tile.svg`}
+                    src={`/photography/${categoryPhotos[category.slug]}.webp`}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"

@@ -33,6 +33,8 @@ export interface Product {
   deliveryEstimateDays: [number, number]
   status: 'active' | 'draft'
   createdAt: string
+  variants?: { id: string; size: string; color: string; stock: number }[]
+  stockTotal?: number
 }
 
 export interface Subcategory {
@@ -97,7 +99,7 @@ export interface Order {
   subtotal: number
   deliveryFee: number
   total: number
-  paymentMethod: 'cod'
+  paymentMethod: 'cod' | 'bank_transfer'
   placedAt: string
   estimatedDelivery: { from: string; to: string }
 }

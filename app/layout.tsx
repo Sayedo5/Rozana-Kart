@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Poppins } from 'next/font/google'
 
+import { StoreFrame } from '@/components/layout/store-frame'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { ToastProvider } from '@/components/ui/toast'
@@ -9,6 +10,9 @@ import { STORE } from '@/lib/constants'
 import { getCategories } from '@/lib/services/categories'
 
 import './globals.css'
+import { AuthProvider } from '@/lib/auth-context'
+
+export const dynamic = 'force-dynamic'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -52,22 +56,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <CartProvider>
-          <ToastProvider>
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70]
+        <AuthProvider>
+          <CartProvider>
+            <ToastProvider>
+              <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70]
                          focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
-            >
-              Skip to content
-            </a>
-            <Header categories={categories} />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <Footer categories={categories} />
-          </ToastProvider>
-        </CartProvider>
+              >
+                Skip to content
+              </a>
+              <StoreFrame header={<Header categories={categories} />} footer={<Footer categories={categories} />}>{children}</StoreFrame>
+            </ToastProvider>
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   )

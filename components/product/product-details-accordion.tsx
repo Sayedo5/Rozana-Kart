@@ -18,12 +18,7 @@ export function ProductDetailsAccordion({ product }: { product: Product }) {
           <p>
             <strong className="font-semibold text-ink">Fabric:</strong> {product.material}
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Wash separately for the first two washes.</li>
-            <li>Machine wash cold on a gentle cycle; do not bleach.</li>
-            <li>Dry in shade to keep the colour from fading.</li>
-            <li>Warm iron on the reverse where the fabric is printed or embroidered.</li>
-          </ul>
+<p className="mt-3">Follow the merchant’s material specifications and the care label supplied with your item. Sample photography does not establish fabric composition.</p>
         </>
       ),
     },
@@ -33,11 +28,11 @@ export function ProductDetailsAccordion({ product }: { product: Product }) {
       body: (
         <>
           <p>
-            Dispatched within 24 hours and delivered in{' '}
+            Estimated delivery in{' '}
             <strong className="font-semibold text-ink">
               {formatDeliveryWindow(product.deliveryEstimateDays)}
             </strong>{' '}
-            once your order is confirmed by phone.
+            after the store confirms your order.
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
@@ -46,10 +41,9 @@ export function ProductDetailsAccordion({ product }: { product: Product }) {
             </li>
             <li>Cash on Delivery: pay the rider when the parcel reaches you.</li>
             <li>
-              Exchange within 7 days if the size is wrong, provided tags are attached and the item
-              is unworn.
+              Open your delivered order in My account to request a return. The store reviews each request.
             </li>
-            <li>Stitched-to-order and unstitched fabric cannot be exchanged once cut.</li>
+            <li>Keep original packaging and product labels while your return is being reviewed.</li>
           </ul>
         </>
       ),

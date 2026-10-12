@@ -4,13 +4,20 @@ import { AlertCircle, ArrowLeft, Lock, Wallet } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useAuth } from '@/lib/auth-context'
+import { request } from '@/lib/client-api'
+import type {
+  OrderResponse,
+  AccountResponse,
+  StoreSettings,
+  QuoteResponse,
+} from '@/lib/commerce/types'
 
 import { CartSummary } from '@/components/cart/cart-summary'
 import { useCart } from '@/lib/cart/cart-context'
 import { PAKISTAN_CITIES, PHONE_PATTERN } from '@/lib/constants'
 import { formatPKR, pluralise } from '@/lib/format'
-import { createOrder, saveOrder } from '@/lib/services/orders'
 import type { OrderCustomer } from '@/lib/types'
 
 type Field = keyof OrderCustomer
@@ -42,13 +49,74 @@ function validate(values: OrderCustomer): Errors {
 
 export default function CheckoutPage() {
   const router = useRouter()
+  const { user, loading: authLoading } = useAuth()
+  const attempt = useRef<{ signature: string; id: string } | null>(null)
+  const [submitError, setSubmitError] = useState('')
+  const [coupon, setCoupon] = useState('')
+  const [payment, setPayment] = useState<'cod' | 'bank_transfer'>('cod')
+  const [settings, setSettings] = useState<StoreSettings | null>(null)
+  const [quoteState, setQuoteState] = useState<{ key: string; data: QuoteResponse } | null>(null)
+  const [quoteBusy, setQuoteBusy] = useState(false)
+  const [quoteError, setQuoteError] = useState('')
   const { items, hydrated, itemCount, subtotal, deliveryFee, total, clear } = useCart()
 
+  const basketKey = JSON.stringify(
+    items.map(({ productId, size, color, quantity }) => ({ productId, size, color, quantity })),
+  )
+  const quote = quoteState?.key === basketKey ? quoteState.data : null
   const [values, setValues] = useState<OrderCustomer>(EMPTY)
   const [errors, setErrors] = useState<Errors>({})
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({})
   const [submitting, setSubmitting] = useState(false)
 
+  useEffect(() => {
+    request<{ settings: StoreSettings }>('/api/store')
+      .then((r) => setSettings(r.settings))
+      .catch(() => {})
+  }, [])
+  useEffect(() => {
+    if (user)
+      request<AccountResponse>('/api/account')
+        .then((r) => {
+          if (r.addresses[0]) {
+            const { name, phone, city, address } = r.addresses[0]
+            setValues({ name, phone, city, address })
+          } else setValues((v) => ({ ...v, name: user.name }))
+        })
+        .catch(() => {})
+  }, [user])
+  useEffect(() => {
+    if (!hydrated || !items.length) return
+    let active = true
+    request<QuoteResponse>('/api/checkout/quote', { items: JSON.parse(basketKey), coupon: '' })
+      .then((data) => {
+        if (active) setQuoteState({ key: basketKey, data })
+      })
+      .catch((e) => {
+        if (active) setQuoteError(e instanceof Error ? e.message : 'Unable to verify the cart')
+      })
+    return () => {
+      active = false
+    }
+  }, [basketKey, hydrated, items.length])
+  const applyCoupon = async () => {
+    setQuoteBusy(true)
+    setQuoteError('')
+    try {
+      setQuoteState({
+        key: basketKey,
+        data: await request<QuoteResponse>('/api/checkout/quote', {
+          items: JSON.parse(basketKey),
+          coupon,
+        }),
+      })
+    } catch (e) {
+      setQuoteState(null)
+      setQuoteError(e instanceof Error ? e.message : 'Unable to validate coupon')
+    } finally {
+      setQuoteBusy(false)
+    }
+  }
   const update = (field: Field, value: string) => {
     const next = { ...values, [field]: value }
     setValues(next)
@@ -62,7 +130,7 @@ export default function CheckoutPage() {
     setErrors(validate(values))
   }
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     const found = validate(values)
     setErrors(found)
@@ -75,19 +143,51 @@ export default function CheckoutPage() {
       return
     }
 
+    if (!user || submitting) return
+    if (!quote || (quote.coupon ?? '') !== coupon.trim().toUpperCase()) {
+      setSubmitError(
+        'Please check the current prices and apply your coupon before placing the order.',
+      )
+      return
+    }
     setSubmitting(true)
-    const order = createOrder(items, {
-      ...values,
-      name: values.name.trim(),
-      phone: values.phone.replace(/[\s-]/g, ''),
-      address: values.address.trim(),
-    })
-    saveOrder(order)
-    clear()
-    router.push(`/order-confirmation/${order.id}`)
+    setSubmitError('')
+    const payload = {
+      items: items.map(({ productId, size, color, quantity }) => ({
+        productId,
+        size,
+        color,
+        quantity,
+      })),
+      customer: {
+        ...values,
+        name: values.name.trim(),
+        phone: values.phone.replace(/[\s-]/g, ''),
+        address: values.address.trim(),
+      },
+      coupon,
+      paymentMethod: payment,
+    }
+    const signature = JSON.stringify(payload)
+    if (attempt.current?.signature !== signature)
+      attempt.current = { signature, id: crypto.randomUUID() }
+    try {
+      const result = await request<OrderResponse>('/api/orders', {
+        ...payload,
+        idempotencyKey: attempt.current!.id,
+      })
+      clear()
+      router.push('/order-confirmation/' + result.order.id)
+    } catch (e) {
+      setSubmitError(
+        e instanceof Error ? e.message : 'Order could not be saved. Your cart is unchanged.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
-  if (!hydrated) {
+  if (!hydrated || authLoading) {
     return (
       <div className="shell py-16">
         <p className="text-sm text-ink-muted">Loading checkout…</p>
@@ -95,6 +195,26 @@ export default function CheckoutPage() {
     )
   }
 
+  if (!user)
+    return (
+      <div className="shell py-16">
+        <div className="mx-auto max-w-lg rounded-card border border-line bg-white p-8">
+          <h1 className="font-display text-3xl font-bold text-primary">
+            Your order, in one place.
+          </h1>
+          <p className="my-4 text-ink-muted">
+            Sign in to save your order, track its progress and manage returns. Your cart will stay
+            here.
+          </p>
+          <Link className="btn-primary" href="/account/login?next=/checkout">
+            Sign in to checkout
+          </Link>
+          <Link className="btn-ghost ml-2 mt-2" href="/account/register?next=/checkout">
+            Create account
+          </Link>
+        </div>
+      </div>
+    )
   if (items.length === 0) {
     return (
       <div className="shell py-16 sm:py-24">
@@ -130,6 +250,14 @@ export default function CheckoutPage() {
         {itemCount} {pluralise(itemCount, 'item')} · Cash on Delivery
       </p>
 
+      {submitError && (
+        <p
+          role="alert"
+          className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+        >
+          {submitError}
+        </p>
+      )}
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -247,13 +375,40 @@ export default function CheckoutPage() {
 
           <div className="rounded-card border border-line bg-white p-4 sm:p-5">
             <h2 className="font-display text-subheading font-semibold text-ink">Payment method</h2>
+            <label className="mt-3 flex gap-2 text-sm">
+              <input
+                type="radio"
+                name="payment"
+                value="cod"
+                checked={payment === 'cod'}
+                onChange={() => setPayment('cod')}
+              />
+              Cash on delivery
+            </label>
+            {settings?.bankInstructions && (
+              <label className="mt-3 flex gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="payment"
+                  value="bank_transfer"
+                  checked={payment === 'bank_transfer'}
+                  onChange={() => setPayment('bank_transfer')}
+                />
+                Bank transfer · verified manually by the store
+              </label>
+            )}
+            {payment === 'bank_transfer' && (
+              <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-4 text-sm">
+                {settings?.bankInstructions}
+              </p>
+            )}
             <div className="mt-3 flex items-start gap-3 rounded-lg border-2 border-primary bg-primary/5 p-3.5">
               <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
                 <p className="text-sm font-semibold text-ink">Cash on Delivery</p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Pay {formatPKR(total)} in cash when the rider hands over your parcel. Online
-                  payment is not available yet.
+                  Pay the confirmed order total when your parcel arrives, or follow the bank
+                  instructions above. Card payment is not available yet.
                 </p>
               </div>
             </div>
@@ -261,7 +416,50 @@ export default function CheckoutPage() {
         </div>
 
         <div className="min-w-0 lg:sticky lg:top-40">
-          <CartSummary subtotal={subtotal} deliveryFee={deliveryFee} total={total}>
+          <div className="mb-3 rounded-card border border-line bg-white p-4">
+            <label htmlFor="coupon" className="block text-sm font-semibold">
+              Have a coupon?
+            </label>
+            <div className="mt-2 flex gap-2">
+              <input
+                id="coupon"
+                className="field min-w-0"
+                value={coupon}
+                maxLength={40}
+                onChange={(e) => {
+                  setCoupon(e.target.value.toUpperCase())
+                  setQuoteState(null)
+                }}
+                placeholder="Coupon code"
+              />
+              <button
+                type="button"
+                className="btn-outline"
+                disabled={quoteBusy}
+                onClick={applyCoupon}
+              >
+                {quoteBusy ? 'Checking…' : 'Apply'}
+              </button>
+            </div>
+            {quoteError && (
+              <p role="alert" className="mt-2 text-xs text-red-700">
+                {quoteError}
+              </p>
+            )}
+            {quote && (
+              <p role="status" className="mt-2 text-xs text-accent-dark">
+                {quote.discount > 0
+                  ? 'Discount: ' + formatPKR(quote.discount)
+                  : 'Current prices checked'}
+              </p>
+            )}
+          </div>
+          <CartSummary
+            subtotal={quote?.subtotal ?? subtotal}
+            deliveryFee={quote?.deliveryFee ?? deliveryFee}
+            total={quote?.total ?? total}
+            discount={quote?.discount ?? 0}
+          >
             <div className="space-y-3">
               <ul className="space-y-2.5 border-t border-line pt-3">
                 {items.map((item) => (
@@ -282,12 +480,16 @@ export default function CheckoutPage() {
                 ))}
               </ul>
 
-              <button type="submit" disabled={submitting} className="btn-primary w-full">
+              <button
+                type="submit"
+                disabled={submitting || !quote || quoteBusy}
+                className="btn-primary w-full"
+              >
                 <Lock className="h-4 w-4" />
                 {submitting ? 'Placing order…' : 'Place Order'}
               </button>
               <p className="text-center text-xs text-ink-faint">
-                By placing this order you agree to pay on delivery.
+                Stock, prices and coupons are verified before your order is saved.
               </p>
             </div>
           </CartSummary>
@@ -297,9 +499,11 @@ export default function CheckoutPage() {
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-ink-muted">Pay on delivery</p>
+              <p className="text-xs text-ink-muted">
+                {payment === 'cod' ? 'Pay on delivery' : 'Bank transfer'}
+              </p>
               <p className="font-display text-lg font-bold tabular-nums text-primary">
-                {formatPKR(total)}
+                {formatPKR(quote?.total ?? total)}
               </p>
             </div>
             <button type="submit" disabled={submitting} className="btn-primary flex-1">

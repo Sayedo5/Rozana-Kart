@@ -1,3 +1,4 @@
+import { categoryPhotos } from '@/lib/photography'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,8 +12,8 @@ import { getProducts } from '@/lib/services/products'
 import type { ProductQuery } from '@/lib/services/products'
 
 interface CategoryPageProps {
-  params: { category: string }
-  searchParams: { sub?: string; sort?: string }
+  params: Promise<{ category: string }>
+  searchParams: Promise<{ sub?: string; sort?: string }>
 }
 
 const SORT_OPTIONS: { value: NonNullable<ProductQuery['sort']>; label: string }[] = [
@@ -28,17 +29,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-  const category = await getCategoryBySlug(params.category)
+  const category = await getCategoryBySlug((await params).category)
   if (!category) return { title: 'Not found' }
   return { title: category.name, description: category.blurb }
 }
 
 export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
-  const category = await getCategoryBySlug(params.category)
+  const category = await getCategoryBySlug((await params).category)
   if (!category) notFound()
 
-  const sort = SORT_OPTIONS.find((o) => o.value === searchParams.sort)?.value ?? 'newest'
-  const activeSub = category.subcategories.find((s) => s.slug === searchParams.sub)?.slug
+  const filters = await searchParams
+  const sort = SORT_OPTIONS.find((o) => o.value === filters.sort)?.value ?? 'newest'
+  const activeSub = category.subcategories.find((s) => s.slug === filters.sub)?.slug
 
   const products = await getProducts({
     category: category.slug,
@@ -63,7 +65,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       <header className="overflow-hidden rounded-card border border-line bg-white">
         <div className="relative aspect-[16/7] sm:aspect-[16/5]">
           <Image
-            src={`/categories/${category.slug}.svg`}
+            src={`/photography/${categoryPhotos[category.slug]}.webp`}
             alt=""
             fill
             priority

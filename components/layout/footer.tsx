@@ -1,133 +1,89 @@
-import { Facebook, Instagram, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
-
+import { settingsFrom } from '@/lib/server/admin'
+import { getDatabase } from '@/lib/server/db'
 import { RozanaLockup } from '@/components/brand/rozana-lockup'
 import { STORE, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '@/lib/constants'
 import type { Category } from '@/lib/types'
-
-const HELP_LINKS = [
-  { label: 'Delivery & Exchange', href: '/help/delivery' },
-  { label: 'Size Guide', href: '/help/sizes' },
-  { label: 'Track Your Order', href: '/help/tracking' },
-  { label: 'Contact Us', href: '/help/contact' },
+const help = [
+  ['Delivery & returns', 'delivery'],
+  ['Size guide', 'sizes'],
+  ['Track an order', 'tracking'],
+  ['Contact', 'contact'],
+  ['Privacy & terms', 'privacy'],
 ]
-
-export function Footer({ categories }: { categories: Category[] }) {
-  const year = new Date().getFullYear()
-
+export async function Footer({ categories }: { categories: Category[] }) {
+  const settings = await settingsFrom(await getDatabase())
   return (
     <footer className="mt-12 bg-primary text-white">
-      <div className="shell py-10 sm:py-12">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          <div className="lg:col-span-1">
-            <RozanaLockup size={38} tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-              {STORE.description}
-            </p>
-            <div className="mt-5 flex items-center gap-2">
-              <a
-                href={STORE.instagramUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Rozana Kart on Instagram"
-                className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href={STORE.facebookUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Rozana Kart on Facebook"
-                className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Order on WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20"
-              >
-                <MessageCircle className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
-
-          <nav aria-labelledby="footer-shop">
-            <h2 id="footer-shop" className="font-display text-sm font-bold uppercase tracking-wide">
-              Shop
-            </h2>
-            <ul className="mt-4 space-y-1">
-              {categories.map((category) => (
-                <li key={category.slug}>
-                  <Link
-                    href={`/${category.slug}`}
-                    className="inline-flex min-h-[36px] items-center text-sm text-white/70 transition-colors hover:text-white"
-                  >
-                    {category.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-labelledby="footer-help">
-            <h2 id="footer-help" className="font-display text-sm font-bold uppercase tracking-wide">
-              Help
-            </h2>
-            <ul className="mt-4 space-y-1">
-              {HELP_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-[36px] items-center text-sm text-white/70 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
+      <div className="shell py-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h2 className="font-display text-sm font-bold uppercase tracking-wide">Contact</h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/70">
-              <li>
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex min-h-[36px] items-center gap-2 transition-colors hover:text-white"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" />
-                  {WHATSAPP_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${STORE.email}`}
-                  className="inline-flex min-h-[36px] items-center gap-2 transition-colors hover:text-white"
-                >
-                  <Mail className="h-4 w-4 shrink-0" />
-                  {STORE.email}
-                </a>
-              </li>
-              <li className="pt-1 leading-relaxed">
-                Cash on Delivery available across Pakistan.
-                <br />
-                Orders confirmed by phone before dispatch.
-              </li>
+            <RozanaLockup size={38} tone="light" />
+            <p className="mt-4 max-w-xs text-sm leading-6 text-white/80">
+              A little more style in your everyday. Discover fashion, footwear and accessories, all
+              priced in PKR.
+            </p>
+          </div>
+          <nav aria-label="Shop">
+            <h2 className="font-semibold">Shop the collection</h2>
+            <ul className="mt-3">
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    className="inline-flex min-h-9 items-center text-sm text-white/80 hover:text-white"
+                    href={'/' + c.slug}
+                  >
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
+          </nav>
+          <nav aria-label="Help">
+            <h2 className="font-semibold">A little help</h2>
+            <ul className="mt-3">
+              {help.map(([name, path]) => (
+                <li key={path}>
+                  <Link
+                    className="inline-flex min-h-9 items-center text-sm text-white/80 hover:text-white"
+                    href={'/help/' + path}
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2 className="font-semibold">Your Rozana</h2>
+            <p className="mt-3 text-sm leading-6 text-white/80">
+              Save favourites, follow your orders and manage returns from one account.
+            </p>
+            <Link
+              className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-white/30 px-4 text-sm"
+              href="/account"
+            >
+              My account →
+            </Link>
+            {settings.supportEmail && (
+              <a className="mt-4 block break-all text-sm" href={'mailto:' + settings.supportEmail}>
+                {settings.supportEmail}
+              </a>
+            )}
+            {WHATSAPP_NUMBER && (
+              <a className="mt-4 block text-sm" href={'https://wa.me/' + WHATSAPP_NUMBER}>
+                WhatsApp {WHATSAPP_DISPLAY}
+              </a>
+            )}
           </div>
         </div>
-
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-wrap justify-between gap-3 border-t border-white/20 pt-6 text-xs text-white/75">
           <p>
-            © {year} {STORE.name}. All rights reserved.
+            © {new Date().getFullYear()} {settings.storeName || STORE.name}
           </p>
-          <p>Made in Pakistan · Prices in PKR</p>
+          <p>
+            {STORE.demo ? 'Sample store · Illustrative product photography · ' : ''}Pakistan / PKR
+          </p>
         </div>
       </div>
     </footer>

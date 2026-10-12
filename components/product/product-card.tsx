@@ -25,6 +25,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-surface">
         <Image
+          unoptimized={product.images[0].startsWith('https://')}
           src={product.images[0]}
           alt={product.name}
           fill
@@ -52,7 +53,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
           </Link>
         </h3>
 
-        <RatingStars rating={product.rating} reviewCount={product.reviewCount} />
+        {product.reviewCount > 0 ? <RatingStars rating={product.rating} reviewCount={product.reviewCount} /> : <p className="text-xs text-ink-muted">New in the collection</p>}
 
         <div className="mt-auto flex flex-col gap-2 pt-1">
           <PriceTag

@@ -11,20 +11,22 @@ const BASE = process.argv[2] ?? 'http://localhost:3000'
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 const VIEWPORTS = {
+  smallMobile: { width: 320, height: 740, isMobile: true, deviceScaleFactor: 1 },
   mobile: { width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 },
   tablet: { width: 834, height: 1112, deviceScaleFactor: 1 },
   desktop: { width: 1440, height: 950, deviceScaleFactor: 1 },
+  largeDesktop: { width: 1920, height: 1080, deviceScaleFactor: 1 },
 }
 
 const PAGES = [
   '/',
   '/women',
-  '/men?sub=kurta',
-  '/product/classic-cotton-kurta-navy',
-  '/product/unstitched-lawn-3-piece-rose-garden',
+  '/men?sub=shirts',
+  '/product/classic-white-shirt',
+  '/product/blue-wrap-dress',
   '/cart',
   '/checkout',
-  '/search?q=kurta',
+  '/search?q=shirt',
   '/help/delivery',
   '/nope-404',
 ]
@@ -43,7 +45,7 @@ for (const [size, viewport] of Object.entries(VIEWPORTS)) {
 
   // Seed a cart so /cart and /checkout are checked in their populated state,
   // which is where overflow actually shows up.
-  await page.goto(`${BASE}/product/handmade-peshawari-chappal-tan`, { waitUntil: 'networkidle0' })
+  await page.goto(`${BASE}/product/cream-knit-top`, { waitUntil: 'networkidle0' })
   await page.evaluate(() => {
     const add = [...document.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Add to Cart'),
@@ -51,7 +53,7 @@ for (const [size, viewport] of Object.entries(VIEWPORTS)) {
     add?.click()
   })
   await new Promise((r) => setTimeout(r, 350))
-  await page.goto(`${BASE}/product/embroidered-kurti-ivory`, { waitUntil: 'networkidle0' })
+  await page.goto(`${BASE}/product/navy-commuter-backpack`, { waitUntil: 'networkidle0' })
   await page.evaluate(() => {
     const add = [...document.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Add to Cart'),
@@ -101,7 +103,7 @@ for (const [size, viewport] of Object.entries(VIEWPORTS)) {
 await browser.close()
 
 if (failures.length === 0) {
-  console.log('PASS — no horizontal overflow at mobile, tablet or desktop')
+  console.log(`PASS — no horizontal overflow in ${PAGES.length * Object.keys(VIEWPORTS).length} route/viewport combinations`)
 } else {
   console.log(`FAIL — ${failures.length} page/breakpoint combinations overflow horizontally:\n`)
   for (const f of failures) {

@@ -1,26 +1,15 @@
 import Link from 'next/link'
-
-import { RozanaMark } from '@/components/brand/rozana-mark'
-
 export default function NotFound() {
   return (
-    <div className="shell py-20 sm:py-28">
-      <div className="mx-auto max-w-md text-center">
-        <RozanaMark size={72} className="mx-auto opacity-90" decorative />
-        <h1 className="mt-6 font-display text-display font-bold text-primary">Page not found</h1>
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-          That link does not lead anywhere. It may have been moved, or the product may no longer be
-          in the catalogue.
-        </p>
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
-          <Link href="/" className="btn-primary">
-            Go to homepage
-          </Link>
-          <Link href="/women" className="btn-ghost">
-            Browse the shop
-          </Link>
-        </div>
-      </div>
+    <div className="shell py-20">
+      <p className="text-xs font-semibold text-accent-dark">404 / NOT FOUND</p>
+      <h1 className="mt-3 font-display text-4xl font-bold text-primary">
+        This page isn’t in the collection.
+      </h1>
+      <p className="my-5 text-ink-muted">Try the catalog or open your account to find an order.</p>
+      <Link className="btn-primary" href="/search">
+        Browse the collection
+      </Link>
     </div>
   )
 }

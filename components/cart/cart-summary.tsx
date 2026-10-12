@@ -7,10 +7,11 @@ interface CartSummaryProps {
   subtotal: number
   deliveryFee: number
   total: number
+  discount?: number
   children?: React.ReactNode
 }
 
-export function CartSummary({ subtotal, deliveryFee, total, children }: CartSummaryProps) {
+export function CartSummary({ subtotal, deliveryFee, total, discount = 0, children }: CartSummaryProps) {
   const remaining = Math.max(0, DELIVERY.freeAbove - subtotal)
   const progress = Math.min(100, (subtotal / DELIVERY.freeAbove) * 100)
 
@@ -33,6 +34,7 @@ export function CartSummary({ subtotal, deliveryFee, total, children }: CartSumm
             )}
           </dd>
         </div>
+        {discount > 0 && <div className="flex justify-between text-accent-dark"><dt>Discount</dt><dd>− {formatPKR(discount)}</dd></div>}
         <div className="flex items-baseline justify-between border-t border-line pt-3">
           <dt className="font-display text-base font-bold text-ink">Total</dt>
           <dd className="font-display text-lg font-bold tabular-nums text-primary">

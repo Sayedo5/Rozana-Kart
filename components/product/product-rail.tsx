@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
+import { Reveal } from '@/components/ui/reveal'
 import { ProductCard } from '@/components/product/product-card'
 import type { Product } from '@/lib/types'
 
@@ -51,9 +52,9 @@ export function ProductRail({
 
         <div className="rail sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible lg:grid-cols-4 lg:gap-5">
           {products.map((product, index) => (
-            <div key={product.id} className="w-[62vw] shrink-0 snap-start sm:w-auto sm:shrink">
+            <Reveal key={product.id} className="w-[62vw] shrink-0 snap-start sm:w-auto sm:shrink">
               <ProductCard product={product} priority={index < priorityCount} />
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

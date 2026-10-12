@@ -1,12 +1,11 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config "../tailwind.config.ts";
 
 @layer base {
   :root {
     --brand-primary: #16307a;
     --brand-primary-dark: #0f2357;
-    --brand-accent: #3ab0a2;
+    --brand-accent: #24867c;
     --brand-surface: #f4f1ec;
     --brand-ink: #141414;
     --brand-line: #e3ded2;
@@ -48,19 +47,19 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-white hover:bg-primary-dark;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 bg-primary text-white hover:bg-primary-dark;
   }
 
   .btn-accent {
-    @apply btn bg-accent text-white hover:bg-accent-dark;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-white hover:bg-accent-dark;
   }
 
   .btn-outline {
-    @apply btn border border-primary bg-transparent text-primary hover:bg-primary hover:text-white;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 border border-primary bg-transparent text-primary hover:bg-primary hover:text-white;
   }
 
   .btn-ghost {
-    @apply btn border border-line bg-white text-ink hover:border-primary hover:text-primary;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 border border-line bg-white text-ink hover:border-primary hover:text-primary;
   }
 
   .field {
@@ -80,5 +79,79 @@
 
   .rail::-webkit-scrollbar {
     display: none;
+  }
+}
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1050px;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #e3ded2;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 18px 55px rgba(22, 48, 122, 0.07);
+}
+.auth-story {
+  padding: 42px;
+  background: #16307a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.auth-story h1 {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.auth-story p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e2e9ff;
+}
+.auth-story-image {
+  min-height: 230px;
+  flex: 1;
+  border-radius: 14px;
+  background: #2a4a9e url('/photography/shopping.webp') center 42% / cover no-repeat;
+}
+.auth-panel {
+  padding: 42px;
+}
+.notice-error {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  padding: 14px;
+  border-radius: 10px;
+  color: #991b1b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 767px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+  .auth-story {
+    padding: 26px;
+  }
+  .auth-story-image {
+    display: none;
+  }
+  .auth-story h1 {
+    font-size: 2rem;
+  }
+  .auth-panel {
+    padding: 26px;
+  }
+  .auth-story p:last-child {
+    font-size: 12px;
   }
 }

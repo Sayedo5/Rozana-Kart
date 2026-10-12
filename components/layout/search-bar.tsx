@@ -2,7 +2,7 @@
 
 import { Search } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState, useId } from 'react'
 
 export function SearchBar({
   className,
@@ -14,13 +14,15 @@ export function SearchBar({
   onSubmitted?: () => void
 }) {
   const router = useRouter()
+  const id = useId()
   const params = useSearchParams()
-  const [query, setQuery] = useState(params.get('q') ?? '')
-
-  // Keep the field in step when the user navigates between search results.
-  useEffect(() => {
-    setQuery(params.get('q') ?? '')
-  }, [params])
+  const queryFromUrl = params.get('q') ?? ''
+  const [draft, setDraft] = useState<{ source: string; value: string }>({
+    source: queryFromUrl,
+    value: queryFromUrl,
+  })
+  const query = draft.source === queryFromUrl ? draft.value : queryFromUrl
+  const setQuery = (value: string) => setDraft({ source: queryFromUrl, value })
 
   return (
     <form
@@ -34,7 +36,7 @@ export function SearchBar({
       }}
       className={`relative ${className ?? ''}`}
     >
-      <label htmlFor="site-search" className="sr-only">
+      <label htmlFor={id} className="sr-only">
         Search products
       </label>
       <Search
@@ -42,12 +44,12 @@ export function SearchBar({
         aria-hidden="true"
       />
       <input
-        id="site-search"
+        id={id}
         type="search"
         value={query}
         autoFocus={autoFocus}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search kurtas, lawn suits…"
+        placeholder="Search fashion, footwear, bags…"
         className="field pl-10 pr-[6.25rem]"
       />
       <button

@@ -11,12 +11,13 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
     <div className="flex flex-col gap-3">
       <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-line bg-white">
         <Image
+          unoptimized={current.startsWith('https://')}
           src={current}
           alt={`${name} — view ${active + 1} of ${images.length}`}
           fill
           sizes="(min-width: 1024px) 45vw, 100vw"
           priority
-          className="object-cover"
+          className="object-contain"
         />
       </div>
 
@@ -36,7 +37,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                               : 'border-line hover:border-primary/50'
                           }`}
             >
-              <Image src={image} alt="" fill sizes="80px" className="object-cover" />
+              <Image unoptimized={image.startsWith('https://')} src={image} alt="" fill sizes="80px" className="object-contain" />
             </button>
           ))}
         </div>

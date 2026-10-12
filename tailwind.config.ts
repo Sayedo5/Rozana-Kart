@@ -11,7 +11,7 @@ const config: Config = {
           light: '#2A4A9E',
         },
         accent: {
-          DEFAULT: '#3AB0A2',
+          DEFAULT: '#24867C',
           dark: '#2C8C81',
           light: '#E6F5F2',
         },
@@ -20,7 +20,7 @@ const config: Config = {
         ink: {
           DEFAULT: '#141414',
           muted: '#5A5A5A',
-          faint: '#8A8A8A',
+          faint: '#6D6D6D',
         },
         line: '#E3DED2',
       },

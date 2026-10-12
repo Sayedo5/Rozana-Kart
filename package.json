@@ -6,30 +6,44 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "brand:build": "node scripts/trace-logo.mjs",
     "brand:placeholders": "node scripts/gen-placeholders.mjs",
     "assets": "npm run brand:build && npm run brand:placeholders",
     "format": "prettier --write \"app/**/*.{ts,tsx}\" \"components/**/*.{ts,tsx}\" \"lib/**/*.{ts,tsx}\" \"scripts/**/*.mjs\"",
-    "check:responsive": "node scripts/check-responsive.mjs"
+    "check:responsive": "node scripts/check-responsive.mjs",
+    "db:setup": "tsx scripts/db-setup.ts",
+    "db:check": "tsx scripts/db-check.ts",
+    "backend:test": "node --import tsx --test tests/backend.test.ts",
+    "db:verify-trace": "node scripts/db-verify-trace.mjs",
+    "test:browser": "node scripts/verify-commerce.mjs"
   },
   "dependencies": {
+    "framer-motion": "^14.1.0",
     "lucide-react": "^0.468.0",
-    "next": "^14.2.15",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "next": "^16.4.0",
+    "pg": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
-    "@types/node": "^20.17.10",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.0",
+    "postcss": "^8.5.29",
     "prettier": "^3.4.2",
-    "puppeteer-core": "^23.11.1",
-    "sharp": "^0.33.5",
-    "tailwindcss": "^3.4.17",
+    "puppeteer-core": "^25.13.0",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2"
-  }
+  },
+  "type": "module"
 }

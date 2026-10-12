@@ -20,14 +20,21 @@ export function ProductActions({ product }: { product: Product }) {
   const [color, setColor] = useState(product.colors[0] ?? 'Default')
   const [quantity, setQuantity] = useState(1)
   const [justAdded, setJustAdded] = useState(false)
-  const resetTimer = useRef<ReturnType<typeof setTimeout>>()
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
-  const soldOut = product.availability === 'out_of_stock'
+  const variant = product.variants?.find((v) => v.size === size && v.color === color)
+  const soldOut = product.availability === 'out_of_stock' || variant?.stock === 0
+  const max = Math.min(10, variant?.stock ?? 10)
 
   useEffect(() => () => clearTimeout(resetTimer.current), [])
 
   const add = () => {
-    addItem({ product, size, color, quantity })
+    try {
+      addItem({ product, size, color, quantity })
+    } catch (error) {
+      showToast({ message: error instanceof Error ? error.message : 'Unable to add item' })
+      return
+    }
     setJustAdded(true)
     clearTimeout(resetTimer.current)
     resetTimer.current = setTimeout(() => setJustAdded(false), 2200)
@@ -109,7 +116,7 @@ export function ProductActions({ product }: { product: Product }) {
       <div>
         <p className="text-sm font-semibold text-ink">Quantity</p>
         <div className="mt-2.5">
-          <QuantityStepper value={quantity} onChange={setQuantity} />
+          <QuantityStepper value={quantity} onChange={setQuantity} max={max || 1} />
         </div>
       </div>
 
@@ -142,19 +149,21 @@ export function ProductActions({ product }: { product: Product }) {
           </button>
         </div>
 
-        <a
-          href={whatsappHref()}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="btn-accent w-full"
-        >
-          <MessageCircle className="h-4 w-4" />
-          Order on WhatsApp
-        </a>
+        {WHATSAPP_NUMBER && (
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-accent w-full"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Order on WhatsApp
+          </a>
+        )}
 
         {soldOut && (
           <p className="text-sm text-ink-muted">
-            This item is out of stock. Message us on WhatsApp and we will tell you when it is back.
+            This selection is out of stock. Choose another size or check back soon.
           </p>
         )}
       </div>

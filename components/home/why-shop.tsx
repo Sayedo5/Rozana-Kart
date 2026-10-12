@@ -1,44 +1,44 @@
-import { MessageCircle, RefreshCw, Truck, Wallet } from 'lucide-react'
-
+import { PackageCheck, RefreshCw, Truck, Wallet } from 'lucide-react'
 import { DELIVERY } from '@/lib/constants'
 import { formatPKR } from '@/lib/format'
-
-const REASONS = [
+const reasons = [
   {
     icon: Truck,
-    title: 'Nationwide delivery',
-    body: `Karachi to Gilgit in 3–7 working days. Free over ${formatPKR(DELIVERY.freeAbove)}.`,
+    title: 'Clear delivery pricing',
+    body: `Rs. ${DELIVERY.fee} flat delivery. Free over ${formatPKR(DELIVERY.freeAbove)}.`,
   },
   {
     icon: Wallet,
-    title: 'Cash on Delivery',
-    body: 'Pay the rider when your parcel arrives. No card, no advance payment.',
+    title: 'Cash on delivery',
+    body: 'Order online and pay when the parcel arrives.',
   },
   {
     icon: RefreshCw,
-    title: 'Easy exchange',
-    body: 'Wrong size? Exchange within 7 days, as long as tags are still attached.',
+    title: 'Returns in your account',
+    body: 'Request a return and follow the store’s decision without losing your order details.',
   },
   {
-    icon: MessageCircle,
-    title: 'Order on WhatsApp',
-    body: 'Prefer to message? Send us the product and we will place the order for you.',
+    icon: PackageCheck,
+    title: 'Follow every order',
+    body: 'Check order status, dispatch references and invoices from your account.',
   },
 ]
-
 export function WhyShop() {
   return (
-    <section className="border-y border-line bg-white py-10 sm:py-12">
+    <section className="border-y border-line bg-white py-10">
       <div className="shell">
-        <h2 className="font-display text-heading font-bold text-primary">Why shop with us?</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {REASONS.map(({ icon: Icon, title, body }) => (
-            <li key={title} className="rounded-card border border-line bg-surface p-4 sm:p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-light text-accent-dark">
-                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h3 className="mt-3 font-display text-subheading font-semibold text-ink">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{body}</p>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent-dark">
+          The little things matter
+        </p>
+        <h2 className="mt-2 font-display text-heading font-bold text-primary">
+          A simpler way to shop.
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {reasons.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="rounded-card border border-line bg-surface p-5">
+              <Icon className="mb-3 text-accent-dark" size={25} />
+              <h3 className="font-semibold text-primary">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">{body}</p>
             </li>
           ))}
         </ul>

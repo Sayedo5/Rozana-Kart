@@ -1,15 +1,8 @@
 'use client'
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useReducer,
-  useState,
-} from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react'
 
+import { z } from 'zod'
 import { CART } from '@/lib/constants'
 import { calculateDeliveryFee } from '@/lib/services/orders'
 import type { CartItem, Product } from '@/lib/types'
@@ -89,25 +82,49 @@ interface CartValue {
   clear: () => void
 }
 
+const storedLine = z.object({
+  key: z.string().max(250),
+  productId: z.string().max(100),
+  slug: z.string().max(140),
+  name: z.string().max(200),
+  image: z
+    .string()
+    .max(2000)
+    .regex(/^\/(?!\/)/),
+  size: z.string().max(60),
+  color: z.string().max(60),
+  unitPrice: z.number().int().min(0).max(1000000),
+  compareAtPrice: z.number().int().min(0).optional(),
+  quantity: z.number().int().min(1).max(10),
+  maxDeliveryDays: z.number().int().min(1).max(60),
+})
 const CartContext = createContext<CartValue | null>(null)
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, dispatch] = useReducer(reducer, [])
-  const [hydrated, setHydrated] = useState(false)
+  const [{ items, hydrated }, dispatch] = useReducer(
+    (state: { items: CartItem[]; hydrated: boolean }, action: CartAction) => ({
+      items: reducer(state.items, action),
+      hydrated: state.hydrated || action.type === 'hydrate',
+    }),
+    { items: [], hydrated: false },
+  )
 
   // Read once on mount. Rendering an empty cart on the server and filling it in
   // here keeps SSR output stable and avoids a hydration mismatch.
   useEffect(() => {
+    let stored: CartItem[] = []
     try {
       const raw = window.localStorage.getItem(CART.storageKey)
       if (raw) {
         const parsed: unknown = JSON.parse(raw)
-        if (Array.isArray(parsed)) dispatch({ type: 'hydrate', items: parsed as CartItem[] })
+        const safe = z.array(storedLine).max(50).safeParse(parsed)
+        if (safe.success)
+          stored = safe.data.filter((i) => i.key === lineKey(i.productId, i.size, i.color))
       }
     } catch {
       // Corrupt or unavailable storage — start from an empty cart.
     }
-    setHydrated(true)
+    dispatch({ type: 'hydrate', items: stored })
   }, [])
 
   useEffect(() => {
@@ -119,24 +136,37 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, hydrated])
 
-  const addItem = useCallback((input: AddToCartInput) => {
-    const { product, size, color, quantity } = input
-    const item: CartItem = {
-      key: lineKey(product.id, size, color),
-      productId: product.id,
-      slug: product.slug,
-      name: product.name,
-      image: product.images[0],
-      size,
-      color,
-      unitPrice: product.sellingPrice,
-      compareAtPrice: product.compareAtPrice,
-      quantity: Math.max(1, Math.min(CART.maxQuantityPerLine, quantity)),
-      maxDeliveryDays: product.deliveryEstimateDays[1],
-    }
-    dispatch({ type: 'add', item })
-    return item
-  }, [])
+  const addItem = useCallback(
+    (input: AddToCartInput) => {
+      const { product, size, color, quantity } = input
+      const key = lineKey(product.id, size, color)
+      const existing = items.find((i) => i.key === key)?.quantity ?? 0
+      const stock = product.variants?.find((v) => v.size === size && v.color === color)?.stock ?? 0
+      if (!hydrated) throw new Error('Your cart is loading. Please try again.')
+      if (
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        existing + quantity > Math.min(CART.maxQuantityPerLine, stock)
+      )
+        throw new Error('The selected quantity exceeds available stock or the 10-item limit.')
+      const item: CartItem = {
+        key: lineKey(product.id, size, color),
+        productId: product.id,
+        slug: product.slug,
+        name: product.name,
+        image: product.images[0],
+        size,
+        color,
+        unitPrice: product.sellingPrice,
+        compareAtPrice: product.compareAtPrice,
+        quantity: Math.max(1, Math.min(CART.maxQuantityPerLine, quantity)),
+        maxDeliveryDays: product.deliveryEstimateDays[1],
+      }
+      dispatch({ type: 'add', item })
+      return item
+    },
+    [items, hydrated],
+  )
 
   const value = useMemo<CartValue>(() => {
     const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)

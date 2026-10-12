@@ -1,61 +1,71 @@
-import { ArrowRight, ShieldCheck, Truck } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
-
-import { RozanaMark } from '@/components/brand/rozana-mark'
-import { DELIVERY, STORE } from '@/lib/constants'
+import { ArrowUpRight, ArrowRight, Truck, PackageCheck } from 'lucide-react'
+import { Reveal } from '@/components/ui/reveal'
+import { DELIVERY } from '@/lib/constants'
 import { formatPKR } from '@/lib/format'
-
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white to-surface">
-      {/* Oversized monogram as a background texture, never as content. */}
-      <RozanaMark
-        size={620}
-        color="#16307A"
-        accentColor="#3AB0A2"
-        decorative
-        className="pointer-events-none absolute -right-32 -top-24 hidden opacity-[0.05] lg:block"
-      />
-
-      <div className="shell relative py-10 sm:py-14 lg:py-20">
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-primary">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Delivering nationwide · Cash on Delivery
-          </p>
-
-          <h1 className="mt-5 font-display text-display-lg font-bold">
-            <span className="text-primary">{STORE.tagline.lead}</span>{' '}
-            <span className="text-accent">{STORE.tagline.accent}</span>
-          </h1>
-
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
-            Everyday fashion for men, women and kids — kurtas, lawn suits, khussa, bags and more,
-            picked for daily wear and priced for it too.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href="/women" className="btn-primary group w-full sm:w-auto">
-              Shop Now
-              <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" />
-            </Link>
-            <Link href="/#offers" className="btn-ghost w-full sm:w-auto">
-              View today&apos;s deals
-            </Link>
+    <section className="border-b border-line bg-[#eeeae2]">
+      <div className="shell grid items-center gap-8 py-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-12">
+        <Reveal>
+          <div className="max-w-xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[.2em] text-primary">
+              The everyday edit · Pakistan
+            </p>
+            <h1 className="font-display text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[1.03] tracking-[-.055em] text-primary">
+              Good style.
+              <br />
+              Great everyday.<span className="text-[#24867c]"> Yours.</span>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-7 text-ink-muted">
+              Find your next favourite. Considered fashion, fresh footwear and the little details
+              that make the day your own.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/search" className="btn-primary">
+                Explore the collection <ArrowUpRight size={18} />
+              </Link>
+              <Link href="/women" className="btn-ghost">
+                The women&apos;s edit <ArrowRight size={16} />
+              </Link>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-5 border-t border-primary/15 pt-5 text-xs font-medium text-primary">
+              <span className="flex items-center gap-2">
+                <Truck size={17} />
+                Free delivery over {formatPKR(DELIVERY.freeAbove)}
+              </span>
+              <span className="flex items-center gap-2">
+                <PackageCheck size={17} />
+                Cash on delivery
+              </span>
+            </div>
           </div>
-
-          <dl className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-muted">
-            <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
-              <dt className="sr-only">Delivery</dt>
-              <dd>Free over {formatPKR(DELIVERY.freeAbove)}</dd>
+        </Reveal>
+        <div className="relative min-w-0">
+          <div className="relative aspect-[4/4.1] overflow-hidden rounded-[1.75rem] bg-[#dedccf]">
+            <Image
+              src="/photography/editorial.webp"
+              alt="Yellow matching outfit from the everyday collection"
+              fill
+              priority
+              sizes="(min-width:1024px) 48vw, 100vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/55 to-transparent p-6 text-white">
+              <div>
+                <p className="text-xs uppercase tracking-[.2em]">A brighter kind of everyday</p>
+                <p className="mt-2 font-display text-2xl font-semibold">The weekend wardrobe</p>
+              </div>
+              <Link
+                href="/product/yellow-lounge-set"
+                aria-label="Shop the yellow lounge set"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-primary"
+              >
+                <ArrowUpRight size={23} />
+              </Link>
             </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
-              <dt className="sr-only">Exchanges</dt>
-              <dd>7-day easy exchange</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
     </section>

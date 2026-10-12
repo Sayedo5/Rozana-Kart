@@ -1,59 +1,50 @@
 import type { Category } from '@/lib/types'
-
 export const categories: Category[] = [
   {
     slug: 'men',
     name: 'Men',
-    blurb: 'Kurtas, shalwar kameez, waistcoats and everyday shirts.',
+    blurb: 'Everyday shirts and considered wardrobe essentials.',
     subcategories: [
-      { slug: 'kurta', name: 'Kurta' },
-      { slug: 'shalwar-kameez', name: 'Shalwar Kameez' },
-      { slug: 'waistcoat', name: 'Waistcoat' },
-      { slug: 'shirts', name: 'Casual Shirts' },
-      { slug: 'shawl', name: 'Shawls' },
+      { slug: 'shirts', name: 'Shirts' },
+      { slug: 'knitwear', name: 'Knitwear' },
+      { slug: 'denim', name: 'Denim' },
     ],
   },
   {
     slug: 'women',
     name: 'Women',
-    blurb: 'Lawn suits, abayas, kurtis and dupattas for every day.',
+    blurb: 'Modern dresses, knitwear, denim and matching sets.',
     subcategories: [
-      { slug: 'lawn-suit', name: 'Lawn Suits' },
-      { slug: 'kurti', name: 'Kurti' },
-      { slug: 'abaya', name: 'Abaya' },
-      { slug: 'dupatta', name: 'Dupatta' },
-      { slug: 'shalwar-kameez', name: 'Shalwar Kameez' },
+      { slug: 'dresses', name: 'Dresses' },
+      { slug: 'knitwear', name: 'Knitwear' },
+      { slug: 'denim', name: 'Denim' },
+      { slug: 'sets', name: 'Matching Sets' },
     ],
   },
   {
     slug: 'kids',
     name: 'Kids',
-    blurb: 'Comfortable everyday wear and eid outfits for little ones.',
+    blurb: 'Small wardrobes, everyday possibilities.',
     subcategories: [
-      { slug: 'boys-kurta', name: 'Boys Kurta' },
-      { slug: 'girls-frock', name: 'Girls Frock' },
-      { slug: 'boys-shalwar-kameez', name: 'Boys Shalwar Kameez' },
-      { slug: 'kids-casual', name: 'Casual Wear' },
+      { slug: 'shirts', name: 'Shirts' },
+      { slug: 'sets', name: 'Sets' },
     ],
   },
   {
     slug: 'shoes',
     name: 'Shoes',
-    blurb: 'Peshawari chappal, khussa, sandals and sneakers.',
+    blurb: 'Fresh sneakers and everyday footwear.',
     subcategories: [
-      { slug: 'peshawari-chappal', name: 'Peshawari Chappal' },
-      { slug: 'khussa', name: 'Khussa' },
-      { slug: 'sandals', name: 'Sandals' },
       { slug: 'sneakers', name: 'Sneakers' },
+      { slug: 'sandals', name: 'Sandals' },
     ],
   },
   {
     slug: 'bags',
     name: 'Bags',
-    blurb: 'Handbags, clutches, backpacks and totes.',
+    blurb: 'Carry the day with handbags and backpacks.',
     subcategories: [
       { slug: 'handbag', name: 'Handbags' },
-      { slug: 'clutch', name: 'Clutches' },
       { slug: 'backpack', name: 'Backpacks' },
       { slug: 'tote', name: 'Totes' },
     ],
@@ -61,12 +52,10 @@ export const categories: Category[] = [
   {
     slug: 'accessories',
     name: 'Accessories',
-    blurb: 'Stoles, jewellery, caps and wallets to finish the look.',
+    blurb: 'The finishing touches: eyewear and timepieces.',
     subcategories: [
-      { slug: 'jewellery', name: 'Jewellery' },
-      { slug: 'stole', name: 'Stoles' },
-      { slug: 'cap', name: 'Caps' },
-      { slug: 'wallet', name: 'Wallets' },
+      { slug: 'eyewear', name: 'Eyewear' },
+      { slug: 'watches', name: 'Watches' },
     ],
   },
 ]
